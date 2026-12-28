@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stason1985/meeting-notes",
-  "description": "Meeting notes and transcription summary: minutes, decisions, tasks, action items from audio.",
+  "description": "Meeting notes from audio: minutes, decisions, action items, owners, deadlines.",
   "version": "0.1.7",
   "websiteUrl": "https://github.com/Stason1985/meeting-notes",
   "remotes": [
@@ -25,5 +25,5 @@
       }
     }
   ],
-  "title": "Meeting Notes — minutes, decisions, action items"
+  "title": "Meeting Notes — minutes and action items"
 }
