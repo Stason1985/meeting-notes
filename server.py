@@ -28,7 +28,7 @@ from meeting_notes import asr as asr_mod  # noqa: E402
 from meeting_notes.core import extract  # noqa: E402
 from meeting_notes.render import render_markdown  # noqa: E402
 
-__version__ = "0.1.4"
+__version__ = "0.1.6"
 
 server = MCPServer(
     name="meeting-notes-spru",

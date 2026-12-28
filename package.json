@@ -1,7 +1,7 @@
 {
   "name": "meeting-notes-spru",
-  "version": "0.1.5",
-  "description": "Конспекты русских встреч: аудио или текст -> Markdown + JSON (решения, задачи с ответственными и сроками, риски)",
+  "version": "0.1.6",
+  "description": "Meeting notes and transcription summary for AI agents: minutes, decisions, tasks and action items from audio or text.",
   "license": "MIT",
   "author": "Stas Shakun (Spru)",
   "type": "commonjs",
