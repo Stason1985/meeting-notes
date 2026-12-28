@@ -1,5 +1,23 @@
 # Meeting Notes RU (meeting-notes-spru)
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/meeting-notes)](https://skills.sh/Stason1985/meeting-notes) · [skills.sh listing](https://skills.sh/Stason1985/meeting-notes) · [meeting-notes-spru on npm](https://www.npmjs.com/package/meeting-notes-spru)
+
+## Install into an AI agent (skills.sh)
+
+```bash
+npx skills add Stason1985/meeting-notes
+```
+
+Разбирает русскую встречу (текст или аудио) на решения, задачи, риски и открытые вопросы. Installing the skill is free.
+
+The same skill as an npm package (npx, nothing to install in your project):
+
+```bash
+npx meeting-notes-spru --help
+```
+
+
 Turns a Russian-language meeting — **text or audio** — into four structured slices:
 
 - **decisions** — what was settled;

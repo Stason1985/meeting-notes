@@ -1,9 +1,9 @@
 {
   "name": "meeting-notes-spru",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Meeting notes and transcription summary for AI agents: minutes, decisions, tasks and action items from audio or text.",
   "license": "MIT",
-  "author": "Stas Shakun (Spru)",
+  "author": "Spru <szhmi@pm.me>",
   "type": "commonjs",
   "bin": {
     "meeting-notes": "./bin/meeting-notes.js",
@@ -24,16 +24,24 @@
   ],
   "keywords": [
     "meeting-notes",
+    "meeting notes",
     "minutes",
+    "transcript",
     "transcription",
-    "asr",
-    "russian",
-    "ru",
-    "mcp",
-    "model-context-protocol",
-    "tasks",
+    "action items",
     "decisions",
-    "actions"
+    "summary",
+    "notes",
+    "summarization",
+    "asr",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "mcp",
+    "russian",
+    "конспект",
+    "протокол"
   ],
   "engines": {
     "node": ">=18"
@@ -42,7 +50,7 @@
     "type": "git",
     "url": "git+https://github.com/Stason1985/meeting-notes.git"
   },
-  "homepage": "https://github.com/Stason1985/meeting-notes#readme",
+  "homepage": "https://optimizator.spru.site/",
   "bugs": {
     "url": "https://github.com/Stason1985/meeting-notes/issues"
   },

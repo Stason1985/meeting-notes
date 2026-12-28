@@ -1,5 +1,23 @@
 # Конспекты встреч RU (meeting-notes-spru)
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/meeting-notes)](https://skills.sh/Stason1985/meeting-notes) · [каталог skills.sh](https://skills.sh/Stason1985/meeting-notes) · [meeting-notes-spru на npm](https://www.npmjs.com/package/meeting-notes-spru)
+
+## Установка в ИИ-агента (skills.sh)
+
+```bash
+npx skills add Stason1985/meeting-notes
+```
+
+Разбирает русскую встречу (текст или аудио) на решения, задачи, риски и открытые вопросы. Установка скилла бесплатная.
+
+Тот же скилл как npm-пакет (npx, без установки в проект):
+
+```bash
+npx meeting-notes-spru --help
+```
+
+
 Разбирает русскую встречу — **текст или аудио** — на четыре среза:
 
 - **решения** — что зафиксировали;
