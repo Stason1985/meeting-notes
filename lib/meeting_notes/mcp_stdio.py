@@ -104,7 +104,7 @@ def handle(msg: dict) -> dict | None:
         result = {
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "meeting-notes-spru", "version": "0.1.0"},
+            "serverInfo": {"name": "meeting-notes-spru", "version": "0.1.4"},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS}
