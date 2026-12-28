@@ -65,6 +65,15 @@ npx meeting-notes-spru --audio meeting.ogg --out ./notes
 }
 ```
 
+MCP-сервер написан на официальном Python SDK (`mcp>=2.0,<3.0`, файл `server.py`).
+Если в окружении нет пакета `mcp`, бинарь сам переключается на встроенный
+зависимо-безопасный JSON-RPC-сервер (`lib/meeting_notes/mcp_stdio.py`) с теми же
+инструментами. Установить SDK вручную:
+
+```bash
+pip install -r requirements-mcp.txt
+```
+
 Инструменты:
 
 | Инструмент | Что делает |
@@ -73,10 +82,12 @@ npx meeting-notes-spru --audio meeting.ogg --out ./notes
 | `meeting_notes_markdown` | транскрипт → готовый Markdown |
 | `transcribe_audio` | аудиофайл → текст (ASR) |
 | `meeting_notes_from_audio` | аудиофайл → конспект (Markdown + JSON) |
+| `health` | статус сервера и доступность ASR |
 
 ### Общий MCP-эндпоинт Spru
 
 `/mcp/meeting-notes` — те же инструменты по Streamable HTTP.
+Готовый публичный адрес: `https://spru-skills-mcp.spru.run/mcp/meeting-notes/mcp`.
 
 ## Пример входных данных
 

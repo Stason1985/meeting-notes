@@ -63,11 +63,18 @@ the same engine. Formats: ogg/opus, mp3, m4a, wav — up to 100 MB.
 ```
 
 Tools: `extract_meeting`, `meeting_notes_markdown`, `transcribe_audio`,
-`meeting_notes_from_audio`.
+`meeting_notes_from_audio`, `health`.
+
+The MCP server is built on the official Python SDK (`mcp>=2.0,<3.0`, file
+`server.py`). If the `mcp` package is not installed, the binary automatically
+falls back to the bundled dependency-free JSON-RPC server
+(`lib/meeting_notes/mcp_stdio.py`) with the same tools. Install the SDK
+manually with `pip install -r requirements-mcp.txt`.
 
 ### Shared Spru MCP endpoint
 
 `/mcp/meeting-notes` — the same tools over Streamable HTTP.
+Public URL: `https://spru-skills-mcp.spru.run/mcp/meeting-notes/mcp`.
 
 ## Example
 

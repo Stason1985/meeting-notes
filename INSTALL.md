@@ -48,16 +48,24 @@ PYTHONPATH=lib python3 -m meeting_notes.cli --check
 }
 ```
 
+MCP-сервер (`server.py`) использует официальный Python SDK: `mcp>=2.0,<3.0`.
+Без установленного пакета `mcp` бинарь сам переключается на встроенный
+зависимо-безопасный сервер с теми же инструментами. Установить SDK вручную:
+
+```bash
+pip install -r requirements-mcp.txt
+```
+
 ## MCP (Streamable HTTP) — общий эндпоинт Spru
 
-Путь: `/mcp/meeting-notes`
+Путь: `/mcp/meeting-notes` (публичный адрес: `https://spru-skills-mcp.spru.run`)
 
 ```json
 {
   "mcpServers": {
     "meeting-notes": {
       "type": "http",
-      "url": "https://<хост-общего-приложения>/mcp/meeting-notes"
+      "url": "https://spru-skills-mcp.spru.run/mcp/meeting-notes/mcp"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "meeting-notes-spru",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Конспекты русских встреч: аудио или текст -> Markdown + JSON (решения, задачи с ответственными и сроками, риски)",
   "license": "MIT",
   "author": "Stas Shakun (Spru)",
@@ -11,12 +11,14 @@
   },
   "files": [
     "bin",
+    "server.py",
     "lib/meeting_notes",
     "examples",
     "skills/meeting-notes/SKILL.md",
     "README.md",
     "README.en.md",
     "INSTALL.md",
+    "requirements-mcp.txt",
     "LICENSE",
     "server.json"
   ],

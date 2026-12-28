@@ -2,8 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stason1985/meeting-notes",
   "description": "Конспекты русских встреч: аудио или текст -> решения, задачи, риски, вопросы (Markdown + JSON)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://github.com/Stason1985/meeting-notes",
+  "mcpName": "io.github.Stason1985/meeting-notes",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://spru-skills-mcp.spru.run/mcp/meeting-notes/mcp"
+    }
+  ],
   "repository": {
     "url": "https://github.com/Stason1985/meeting-notes",
     "source": "github"
@@ -13,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "meeting-notes-spru",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       }

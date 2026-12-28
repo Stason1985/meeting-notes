@@ -1,0 +1,2 @@
+# Зависимости MCP-сервера (server.py, официальный Python SDK MCP 2.x)
+mcp>=2.0,<3.0
