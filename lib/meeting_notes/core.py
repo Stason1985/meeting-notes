@@ -45,13 +45,20 @@ WEEKDAY_FORMS = [
     "понедельника", "вторника", "среды", "четверга", "пятницы", "субботы",
     "воскресенья", "понедельнику", "вторнику", "среде", "четвергу", "пятницу",
     "субботу", "воскресенье",
+    "понедельнике", "вторнике", "четверге", "пятнице", "субботе",
 ]
 
 DECISION_MARKERS = [
-    "решили", "приняли решение", "принято решение", "договорились", "постановили",
-    "утвердили", "утверждаем", "зафиксировали", "фиксируем", "решение —",
-    "остановились на", "запускаем", "подтвердили", "согласовали", "итог:",
+    "решили", "приняли решение", "принято решение", "решение принято", "договорились",
+    "постановили", "утвердили", "утверждаем", "утверждён", "зафиксировали", "фиксируем",
+    "решение —", "остановились на", "запускаем", "подтвердили", "согласовали",
+    "согласован", "согласовано", "итог:",
 ]
+
+STRONG_TASK_MARKERS = ["нужно", "необходимо", "надо", "прошу", "поручаю", "поручается",
+                       "взял на себя", "взяла на себя", "взять на себя", "задача", "задачу",
+                       "ответственн", "отвечает за", "беру на себя", "берёт на себя",
+                       "берет на себя", "возьму", "возьмёт", "возьмем", "возьмём"]
 
 TASK_MARKERS = [
     "нужно", "необходимо", "надо", "прошу", "поручается", "поручаю", "берёт на себя",
@@ -61,6 +68,8 @@ TASK_MARKERS = [
     "проверит", "проверь", "создаст", "запустит", "согласовать", "оформить",
     "уточнить", "выяснить", "взял на себя", "взяла на себя", "взять на себя",
     "взял", "взяла", "возьмёт на себя", "возьмёт", "возьми на себя", "беру на себя",
+    "подготовим", "подготовит", "подготовила", "подготовили", "согласуем", "оформим",
+    "напишем", "отправим", "возьмем", "возьмём", "проверим", "уточним",
 ]
 
 # маркеры, которые убираются из начала фразы (глаголы и названия оставляем)
@@ -82,6 +91,23 @@ OWNER_VERBS = ["отвечает", "берет на себя", "берёт на 
                "отправит", "позвонит", "напишет", "проверит", "создаст", "запустит",
                "оформит", "уточнит", "выяснит", "закрывает", "ведёт", "ведет"]
 
+# Слова, которые похожи на имя, но им не являются: «Решили», «Нужно», «Риск»…
+NOT_NAMES = {"решили", "решил", "нужно", "надо", "прошу", "поручаю", "поручается", "необходимо",
+             "риск", "риски", "решение", "решения", "итог", "итоги", "бюджет", "задача", "задачи",
+             "план", "проблема", "согласовано", "согласован", "утверждено", "принято",
+             "начало", "старт", "сроки", "срок", "работа", "работы", "вопрос", "вопросы"}
+
+# Частая путаница: «прошу Сергея» — это Сергей (винительный падеж).
+ACCUSATIVE_NAMES = {
+    "сергея": "Сергей", "ивана": "Иван", "петра": "Пётр", "алексея": "Алексей",
+    "дмитрия": "Дмитрий", "михаила": "Михаил", "андрея": "Андрей", "евгения": "Евгений",
+    "владимира": "Владимир", "никиту": "Никита", "максима": "Максим", "романа": "Роман",
+    "анну": "Анна", "марию": "Мария", "ольгу": "Ольга", "елену": "Елена", "наталью": "Наталья",
+    "ирину": "Ирина", "светлану": "Светлана", "юлию": "Юлия", "татьяну": "Татьяна",
+    "екатерину": "Екатерина", "дарью": "Дарья", "полину": "Полина", "веру": "Вера",
+    "наталью ": "Наталья", "сергея ": "Сергей",
+}
+
 DEADLINE_STOP = ("месяц", "месяца", "месяцев", "неделя", "недели", "неделю", "недель",
                   "квартал", "год", "года", "день", "дня", "дней", "час", "часа")
 
@@ -97,10 +123,22 @@ class Item:
     extra: dict = field(default_factory=dict)
 
 
-def _has_marker(low: str, markers: list[str]) -> bool:
-    """Проверка маркера по границам слова («запустит» ≠ «запустить»)."""
+NEG_PREFIXES = ("не ", "не удалось ", "не получилось ", "без ", "отменил", "отменено",
+                "не согласовано", "не утверждено", "не принято")
+
+
+def _has_marker(low: str, markers: list[str], allow_negated: bool = True) -> bool:
+    """Проверка маркера по границам слова («запустит» ≠ «запустить»).
+
+    При allow_negated=False маркер под отрицанием («не утвердили») не считается:
+    «смету не утвердили» — это риск, а не решение.
+    """
     for mk in markers:
-        if re.search(r"(?<![А-ЯЁа-яё])" + re.escape(mk) + r"(?![А-ЯЁа-яё])", low):
+        for m in re.finditer(r"(?<![А-ЯЁа-яё])" + re.escape(mk) + r"(?![А-ЯЁа-яё])", low):
+            if not allow_negated:
+                prefix = low[max(0, m.start() - 24):m.start()]
+                if any(prefix.endswith(p) for p in NEG_PREFIXES):
+                    continue
             return True
     return False
 
@@ -153,6 +191,9 @@ def _clean_name(tok: str) -> Optional[str]:
         return None
     if tok in STOPWORDS or tok.lower() in MONTHS:
         return None
+    fixed = ACCUSATIVE_NAMES.get(tok.lower())
+    if fixed:
+        return fixed
     return tok
 
 
@@ -195,14 +236,16 @@ def _find_owner(sentence: str, speaker: Optional[str]) -> tuple[Optional[str], s
     if m:
         return _clean_name(m.group(1)), "high"
     # 2. «прошу X», «поручаю X»
-    m = re.search(r"(?:прошу|поручаю)\s+([А-ЯЁ][а-яё\-]+|@[A-Za-z0-9_]+)", sentence)
+    m = re.search(r"(?:прошу|поручаю|прошу\s+вас)\s+([А-ЯЁ][а-яё\-]+|@[A-Za-z0-9_]+)", sentence, re.I)
     if m:
         return _clean_name(m.group(1)), "high"
     # 3. «X отвечает / берёт на себя / подготовит …»
     for verb in OWNER_VERBS:
         m = re.search(r"([А-ЯЁ][а-яё\-]+(?:\s+[А-ЯЁ][а-яё\-]+)?)\s+" + verb, sentence)
         if m:
-            return _clean_name(m.group(1)), "high"
+            cand = _clean_name(m.group(1))
+            if cand and cand.lower() not in NOT_NAMES:
+                return cand, "high"
     # 4. «передаём X»
     m = re.search(r"(?:переда[её]м|передали|закрепляем)\s+(?:за\s+)?"
                   r"([А-ЯЁ][а-яё\-]+(?:\s+[А-ЯЁ][а-яё\-]+)?)", sentence)
@@ -210,11 +253,16 @@ def _find_owner(sentence: str, speaker: Optional[str]) -> tuple[Optional[str], s
         return _clean_name(m.group(1)), "high"
     # 5. говорящий берёт на себя: «я возьму на себя», «я подготовлю»
     if speaker and re.search(r"\b(я|мне|мной)\b", sentence, re.I) and \
-            re.search(r"(возьму|возьмёт|беру|подготовлю|сделаю|отправлю|напишу|уточню)", sentence, re.I):
+            re.search(r"(возьму|возьмёт|беру|взял|взяла|взял на себя|взяла на себя|"
+                       r"подготовлю|сделаю|отправлю|напишу|уточню)", sentence, re.I):
         return _clean_name(speaker), "medium"
     # 6. «берёт на себя / взял на себя» от имени говорящего
-    if speaker and re.search(r"(беру|берёт|берет|взял|взяла|возьму|возьмёт|возьмет|подготовлю|сделаю|отправлю|напишу|уточню|согласую|оформлю)",
+    if speaker and re.search(r"(беру|берёт|берет|взял|взяла|возьму|возьмёт|возьмет|подготовлю|сделаю|отправлю|напишу|уточню|согласую|оформлю|запущу|запустим|запускаем|подготовим)",
                               sentence, re.I):
+        return _clean_name(speaker), "medium"
+    # 7. говорящий — владелец, если в фразе есть «нужно/прошу» и «я» или действие от первого лица
+    if speaker and re.search(r"(нужно|прошу|прошу тебя|поручаю|задача)", sentence, re.I) and \
+            re.search(r"\b(я|мне|мной|мы)\b", sentence, re.I):
         return _clean_name(speaker), "medium"
     return None, "low"
 
@@ -227,6 +275,8 @@ WEEKDAY_NORM = {
     "пятница": "пятница", "пятницы": "пятница", "пятницу": "пятница",
     "суббота": "суббота", "субботы": "суббота", "субботу": "суббота",
     "воскресенье": "воскресенье", "воскресенья": "воскресенье",
+    "понедельнике": "понедельник", "вторнике": "вторник", "четверге": "четверг",
+    "пятнице": "пятница", "субботе": "суббота",
 }
 
 
@@ -288,6 +338,33 @@ def _confidence(sentence: str, kind: str) -> str:
     return "medium"
 
 
+def _decision_clause(sentence: str) -> str:
+    """Из фразы с несколькими мыслями берёт тот фрагмент, где есть решение."""
+    parts = [p.strip() for p in re.split(r"[,;]", sentence) if p.strip()]
+    if len(parts) <= 1:
+        return _strip_leading(sentence, DECISION_MARKERS)
+    for p in parts:
+        low = p.lower()
+        if _has_marker(low, DECISION_MARKERS, allow_negated=False):
+            return _strip_leading(p, DECISION_MARKERS)
+    return _strip_leading(sentence, DECISION_MARKERS)
+
+
+def _strip_leading(sentence: str, markers: list[str]) -> str:
+    """Снимает маркер в начале фразы («Решили запустить» → «запустить»)."""
+    out = sentence.strip()
+    changed = True
+    while changed:
+        changed = False
+        low = out.lower()
+        for mk in markers:
+            if low.startswith(mk + " "):
+                out = out[len(mk):].strip(" ,;:.—–-")
+                changed = True
+                break
+    return out
+
+
 def _strip_marker(sentence: str, markers: list[str]) -> str:
     out = sentence
     for mk in markers:
@@ -315,21 +392,43 @@ def extract(text: str, source: str = "text") -> dict:
             owner, _ = _find_owner(s, speaker)
             dl = _find_deadline(s)
 
-            if _has_marker(low, DECISION_MARKERS):
-                decisions.append(Item(text=_strip_marker(s, DECISION_MARKERS), owner=owner,
+            is_decision = _has_marker(low, DECISION_MARKERS, allow_negated=False)
+            is_strong_task = _has_marker(low, STRONG_TASK_MARKERS)
+            if is_decision:
+                if owner is None and speaker:
+                    owner, _ = _clean_name(speaker), "medium"
+                decisions.append(Item(text=_decision_clause(s), owner=owner,
                                       deadline=dl, confidence=_confidence(s, "decision"),
                                       speaker=speaker, source=s))
-                continue
+                # решение не отменяет риск, но и не превращается в задачу:
+                # «решили запустить X» — это решение, а не поручение.
             risk_first = bool(re.match(r"^(риск|риски|проблема|опасение|тревож)\b", low))
-            if _has_marker(low, TASK_MARKERS) and not risk_first:
-                tasks.append(Item(text=_strip_marker(s, TASK_LEAD_MARKERS), owner=owner, deadline=dl,
-                                  confidence=_confidence(s, "task"), speaker=speaker, source=s,
+            # «Я взял на себя X, срок 5 марта, риск — смета не утверждена»:
+            # риск — отдельная часть фразы, задача — её начало. Разделяем.
+            risk_clause = ""
+            task_clause = s
+            rm = re.search(r"(?:^|[,;:]\s*)(риск(?:и|ы)?|проблема|опасение|тревож)\s*[—–-]\s*[:]?\s*(.+)$",
+                           s, re.I)
+            if rm and not risk_first:
+                risk_clause = rm.group(2).strip()
+                task_clause = s[:rm.start()].strip(" ,;:.—–")
+                s_task_low = task_clause.lower()
+            else:
+                s_task_low = low
+            is_question = s.rstrip().endswith("?")
+            if _has_marker(s_task_low, TASK_MARKERS) and not risk_first and not is_question and \
+                    not (is_decision and not is_strong_task):
+                if owner is None and speaker:
+                    owner, _ = _clean_name(speaker), "medium"
+                tasks.append(Item(text=_strip_marker(task_clause, TASK_LEAD_MARKERS), owner=owner, deadline=dl,
+                                  confidence=_confidence(task_clause, "task"), speaker=speaker, source=task_clause,
                                   extra={"status": "новая"}))
             if _has_marker(low, RISK_MARKERS):
                 mit = re.search(r"(митигац\w+|способ\w*\s+снизить|подстрах\w+|запасной план|"
                                 r"план б)[:—\-]?\s*(.*)", low)
-                risks.append(Item(text=s, owner=owner, deadline=dl,
-                                  confidence=_confidence(s, "risk"), speaker=speaker, source=s,
+                risk_text = risk_clause or s
+                risks.append(Item(text=risk_text, owner=owner, deadline=dl,
+                                  confidence=_confidence(risk_text, "risk"), speaker=speaker, source=risk_text,
                                   extra={"mitigation": mit.group(2).strip() if mit else None}))
             if s.endswith("?") or any(k in low for k in ("нужно уточнить", "неясно", "не понятно")):
                 questions.append(Item(text=s, confidence="medium", speaker=speaker, source=s))

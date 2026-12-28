@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stason1985/meeting-notes",
-  "description": "Meeting notes from audio or text: minutes, transcript summary, decisions, tasks, action items.",
-  "version": "0.1.4",
+  "description": "Meeting notes and transcription summary: minutes, decisions, tasks, action items from audio.",
+  "version": "0.1.5",
   "websiteUrl": "https://github.com/Stason1985/meeting-notes",
   "remotes": [
     {
@@ -19,11 +19,11 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "meeting-notes-spru",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "transport": {
         "type": "stdio"
       }
     }
   ],
-  "title": "Конспекты встреч / Meeting Notes — минуты, решения, задачи, action items"
+  "title": "Meeting Notes — minutes, decisions, action items"
 }
