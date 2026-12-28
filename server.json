@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Stason1985/meeting-notes",
+  "description": "Конспект русской встречи: аудио или текст -> решения, задачи с ответственными и сроками, риски, открытые вопросы (Markdown + JSON)",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/Stason1985/meeting-notes",
+  "repository": {
+    "url": "https://github.com/Stason1985/meeting-notes",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "meeting-notes-spru",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "title": "Конспекты встреч RU",
+  "_meta": {
+    "io.github.Stason1985/meeting-notes": {
+      "license": "MIT",
+      "category": "productivity",
+      "language": "ru"
+    }
+  }
+}

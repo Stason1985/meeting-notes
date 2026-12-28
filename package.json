@@ -1,0 +1,47 @@
+{
+  "name": "meeting-notes-spru",
+  "version": "0.1.0",
+  "description": "Конспекты русских встреч: аудио или текст -> Markdown + JSON (решения, задачи с ответственными и сроками, риски)",
+  "license": "MIT",
+  "author": "Stas Shakun (Spru)",
+  "type": "commonjs",
+  "bin": {
+    "meeting-notes": "./bin/meeting-notes.js",
+    "meeting-notes-mcp": "./bin/meeting-notes-mcp.js"
+  },
+  "files": [
+    "bin",
+    "lib/meeting_notes",
+    "examples",
+    "skills/meeting-notes/SKILL.md",
+    "README.md",
+    "README.en.md",
+    "INSTALL.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "keywords": [
+    "meeting-notes",
+    "minutes",
+    "transcription",
+    "asr",
+    "russian",
+    "ru",
+    "mcp",
+    "model-context-protocol",
+    "tasks",
+    "decisions",
+    "actions"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stason1985/meeting-notes.git"
+  },
+  "homepage": "https://github.com/Stason1985/meeting-notes#readme",
+  "bugs": {
+    "url": "https://github.com/Stason1985/meeting-notes/issues"
+  }
+}
