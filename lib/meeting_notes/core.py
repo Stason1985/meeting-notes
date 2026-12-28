@@ -59,7 +59,8 @@ TASK_MARKERS = [
     "назначен", "подготовит", "отправит", "задача", "задачу", "задачи", "возьми",
     "возьмите", "нужно будет", "просьба", "отвечает за", "напишет", "напиши",
     "проверит", "проверь", "создаст", "запустит", "согласовать", "оформить",
-    "уточнить", "выяснить",
+    "уточнить", "выяснить", "взял на себя", "взяла на себя", "взять на себя",
+    "взял", "взяла", "возьмёт на себя", "возьмёт", "возьми на себя", "беру на себя",
 ]
 
 # маркеры, которые убираются из начала фразы (глаголы и названия оставляем)
@@ -76,7 +77,8 @@ RISK_MARKERS = [
     "тревож", "опасение", "не получится", "не хватит", "нет времени", "сложность",
 ]
 
-OWNER_VERBS = ["отвечает", "берет на себя", "берёт на себя", "подготовит", "сделает",
+OWNER_VERBS = ["отвечает", "берет на себя", "берёт на себя",
+               "взял на себя", "взяла на себя", "взять на себя", "взял", "взяла", "подготовит", "сделает",
                "отправит", "позвонит", "напишет", "проверит", "создаст", "запустит",
                "оформит", "уточнит", "выяснит", "закрывает", "ведёт", "ведет"]
 
@@ -210,6 +212,10 @@ def _find_owner(sentence: str, speaker: Optional[str]) -> tuple[Optional[str], s
     if speaker and re.search(r"\b(я|мне|мной)\b", sentence, re.I) and \
             re.search(r"(возьму|возьмёт|беру|подготовлю|сделаю|отправлю|напишу|уточню)", sentence, re.I):
         return _clean_name(speaker), "medium"
+    # 6. «берёт на себя / взял на себя» от имени говорящего
+    if speaker and re.search(r"(беру|берёт|берет|взял|взяла|возьму|возьмёт|возьмет|подготовлю|сделаю|отправлю|напишу|уточню|согласую|оформлю)",
+                              sentence, re.I):
+        return _clean_name(speaker), "medium"
     return None, "low"
 
 
@@ -314,7 +320,8 @@ def extract(text: str, source: str = "text") -> dict:
                                       deadline=dl, confidence=_confidence(s, "decision"),
                                       speaker=speaker, source=s))
                 continue
-            if _has_marker(low, TASK_MARKERS):
+            risk_first = bool(re.match(r"^(риск|риски|проблема|опасение|тревож)\b", low))
+            if _has_marker(low, TASK_MARKERS) and not risk_first:
                 tasks.append(Item(text=_strip_marker(s, TASK_LEAD_MARKERS), owner=owner, deadline=dl,
                                   confidence=_confidence(s, "task"), speaker=speaker, source=s,
                                   extra={"status": "новая"}))
